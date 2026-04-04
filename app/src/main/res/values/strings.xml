@@ -7,4 +7,5 @@
     <string name="client_gender_woman">Femme</string>
     <string name="add_client_form_age">Age</string>
     <string name="add_client_message_ok">Super !</string>
+    <string name="home_add_button">Ajouter un client</string>
 </resources>

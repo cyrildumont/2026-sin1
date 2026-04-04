@@ -74,6 +74,8 @@ class AddClientActivity : AppCompatActivity() {
             Toast.makeText(this,
                 getText(R.string.add_client_message_ok),
                 Toast.LENGTH_SHORT).show()
+
+            finish()
         }
     }
 }
