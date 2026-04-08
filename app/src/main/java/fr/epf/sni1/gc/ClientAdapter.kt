@@ -1,5 +1,7 @@
 package fr.epf.sni1.gc
 
+import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -7,7 +9,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import fr.epf.sni1.gc.model.Client
-import fr.epf.sni1.gc.model.Gender
 
 /*
 class ClientVIewHolder extends RecyclerVIew.ViewHolder{
@@ -33,20 +34,28 @@ class ClientAdapter(val clients : List<Client>) : RecyclerView.Adapter<ClientVie
 
     override fun onBindViewHolder(vh: ClientViewHolder, position: Int) {
         val client = clients.get(position)
-        val view = vh.itemView
 
-        val clientTextview = view.findViewById<TextView>(R.id.card_client_textview)
-        clientTextview.text = "${client.firstName} ${client.lastName}"
+        vh.itemView.apply {
+            val clientTextview = findViewById<TextView>(R.id.card_client_textview)
+            clientTextview.text = client.getName()
 
-        val imageView = view.findViewById<ImageView>(R.id.card_client_imageview)
-        imageView.setBackgroundResource(
-            when(client.gender){
-                Gender.MAN -> R.drawable.man
-                Gender.WOMAN -> R.drawable.woman
-            })
+            val imageView = findViewById<ImageView>(R.id.card_client_imageview)
+            imageView.setBackgroundResource(client.image)
+
+            click {
+                val intent =
+                    Intent(context, DetailsClientActivity::class.java)
+                intent.putExtra("client_selected", client.getName())
+                context.startActivity(intent)
+            }
+        }
     }
 
     override fun getItemCount() = clients.size
+}
 
 
+fun View.click(action : (View) -> Unit){
+    Log.d("CLICK", "click sur la view ${id} ")
+    setOnClickListener(action)
 }
