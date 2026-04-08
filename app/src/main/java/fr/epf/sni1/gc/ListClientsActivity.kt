@@ -1,6 +1,9 @@
 package fr.epf.sni1.gc
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -26,5 +29,19 @@ class ListClientsActivity : AppCompatActivity() {
 
         val clients = generateClients(30)
         recyclerView.adapter = ClientAdapter(clients)
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.list_clients,menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when(item.itemId){
+            R.id.add_action -> {
+                startActivity(Intent(this, AddClientActivity::class.java))
+            }
+        }
+        return super.onOptionsItemSelected(item)
     }
 }

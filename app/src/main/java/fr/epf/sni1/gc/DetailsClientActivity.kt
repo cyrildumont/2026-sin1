@@ -18,6 +18,8 @@ class DetailsClientActivity : AppCompatActivity() {
             insets
         }
 
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
         val client = intent.getStringExtra("client_selected")
         findViewById<TextView>(R.id.details_client_full_name_textview).apply {
             text = client
