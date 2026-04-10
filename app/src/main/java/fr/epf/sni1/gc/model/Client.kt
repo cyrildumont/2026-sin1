@@ -8,7 +8,8 @@ enum class Gender {
 data class Client(
     val lastName: String,
     val firstName: String,
-    val gender: Gender)  {
+    val gender: Gender,
+    val imageUri : String = "")  {
 
     companion object  {
         fun generate(nb : Int = 20) = (1..nb).map {

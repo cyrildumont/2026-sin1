@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import fr.epf.sni1.gc.model.Client
 
 /*
@@ -40,7 +41,7 @@ class ClientAdapter(val clients : List<Client>) : RecyclerView.Adapter<ClientVie
             clientTextview.text = client.getName()
 
             val imageView = findViewById<ImageView>(R.id.card_client_imageview)
-            imageView.setBackgroundResource(client.image)
+            Glide.with(context).load(client.imageUri).into(imageView)
 
             click {
                 val intent =

@@ -7,4 +7,9 @@
         android:icon="@drawable/baseline_person_add_24"
         android:title="Ajouter"
         app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/synchro_action"
+        android:icon="@drawable/outline_broadcast_on_personal_24"
+        android:title="Synchro"
+        app:showAsAction="ifRoom" />
 </menu>
